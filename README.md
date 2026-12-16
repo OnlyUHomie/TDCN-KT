@@ -34,3 +34,5 @@ Mở `submission-client.js`, thay giá trị `PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_U
 4. Chỉ sau khi thử nghiệm thành công mới chia sẻ link rộng rãi. Bảng tính chứa MSSV, tên hoặc liên hệ phải được giữ riêng tư và chỉ cấp quyền cho người cần xem.
 
 Tab `Thống kê` được tạo tự động, gồm số phản hồi, phân bố các lựa chọn, điểm Likert trung bình và tỷ lệ điểm 4–5, cùng thời gian/lỗi trung bình và tỷ lệ hoàn thành nhiệm vụ trong ≤45 giây ở Form 3. Các trường tự do và thông tin định danh không được đưa vào phần thống kê.
+
+Sau khi lưu thành công, Form 1 tự chuyển sang Form 2 và Form 2 tự chuyển sang Form 3. Hoàn tất Form 3 thì trang hiện lời cảm ơn và giữ nguyên ở đó.

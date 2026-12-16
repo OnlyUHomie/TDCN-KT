@@ -5,6 +5,10 @@
     conceptForm: 'Vong_2_Kiem_tra_Concept',
     uxForm: 'Vong_3_Thu_nghiem_Prototype'
   };
+  const nextForms = {
+    surveyForm: 'Form_2_Kiem_tra_Concept.html',
+    conceptForm: 'Form_3_Thu_nghiem_Prototype.html'
+  };
   const form = document.querySelector('form');
   if (!form) return;
 
@@ -42,13 +46,21 @@
     if (postForm) postForm.remove();
     activeFrame = null;
     activeRequestId = null;
+    if (ok) {
+      const nextForm = nextForms[form.id];
+      if (nextForm) {
+        submitButton.disabled = true;
+        showMessage('Đã lưu câu trả lời. Đang chuyển sang biểu mẫu tiếp theo…', '');
+        window.setTimeout(() => window.location.assign(nextForm), 1500);
+        return;
+      }
+      submitButton.disabled = false;
+      showMessage('Đã lưu Form 3. Cảm ơn bạn đã hoàn thành cả ba biểu mẫu!', '');
+      return;
+    }
+
     submitButton.disabled = false;
-    showMessage(
-      ok
-        ? 'Đã lưu câu trả lời. Cảm ơn bạn!'
-        : 'Chưa xác nhận được việc lưu câu trả lời. Hãy báo nhóm kiểm tra bảng tính trước khi gửi lại.',
-      ok ? '' : 'error'
-    );
+    showMessage('Chưa xác nhận được việc lưu câu trả lời. Hãy báo nhóm kiểm tra bảng tính trước khi gửi lại.', 'error');
   }
 
   window.addEventListener('message', event => {
