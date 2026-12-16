@@ -215,7 +215,7 @@ function responsePage(requestId, ok) {
     requestId: requestId,
     ok: ok
   });
-  const html = '<!doctype html><html><body><script>window.parent.postMessage(' +
+  const html = '<!doctype html><html><body><script>window.top.postMessage(' +
     message +
     ', "*");</script></body></html>';
   return HtmlService.createHtmlOutput(html)

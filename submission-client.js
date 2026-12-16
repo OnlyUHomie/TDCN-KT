@@ -52,7 +52,12 @@
   }
 
   window.addEventListener('message', event => {
-    if (!activeFrame || event.source !== activeFrame.contentWindow) return;
+    if (!activeFrame) return;
+    const fromAppsScript = event.origin === 'null' ||
+      event.origin === 'https://script.google.com' ||
+      event.origin === 'https://script.googleusercontent.com' ||
+      event.origin.endsWith('.script.googleusercontent.com');
+    if (event.source !== activeFrame.contentWindow && !fromAppsScript) return;
     const result = event.data;
     if (!result || result.type !== 'survey-submit-result' || result.requestId !== activeRequestId) return;
     finishSubmission(result.ok === true);
