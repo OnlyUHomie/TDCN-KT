@@ -1,5 +1,5 @@
 (() => {
-  const endpoint = 'https://script.google.com/macros/s/AKfycbzUzFhKQP9VF5gn8W1e85502YdwSOTzczRiGl_9J17F7MPGeQsX9b5LnKI1PugYxGh2/exec';
+  const endpoint = 'https://script.google.com/macros/s/AKfycbzo7Unj30P0So4rMN2u2vHKESoi_IIfxGuMiTbd5m_7KGVY1JCotPOKiRkz8Mi9bxoG/exec';
   const formNames = {
     surveyForm: 'Vong_1_Khao_sat_Dong_cam',
     conceptForm: 'Vong_2_Kiem_tra_Concept',
