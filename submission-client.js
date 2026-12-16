@@ -1,5 +1,5 @@
 (() => {
-  const endpoint = 'PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+  const endpoint = 'https://script.google.com/macros/s/AKfycbzUzFhKQP9VF5gn8W1e85502YdwSOTzczRiGl_9J17F7MPGeQsX9b5LnKI1PugYxGh2/exec';
   const formNames = {
     surveyForm: 'Vong_1_Khao_sat_Dong_cam',
     conceptForm: 'Vong_2_Kiem_tra_Concept',
