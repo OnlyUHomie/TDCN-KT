@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biểu mẫu 1 · Khảo sát Thói quen Pin & Sạc của Sinh viên</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --primary: #2563eb; --text: #0f172a; --muted: #64748b; }
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px 16px 64px; line-height: 1.5; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .hero { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 24px 28px; border-radius: 14px; margin-bottom: 18px; }
+    .hero h1 { margin: 0 0 8px; font-size: 22px; }
+    .hero p { margin: 0; font-size: 14px; opacity: 0.92; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 14px; }
+    .section-title { font-size: 16px; font-weight: 700; color: #1e3a8a; border-bottom: 2px solid #eff6ff; padding-bottom: 8px; margin: 0 0 14px; }
+    .q { margin-bottom: 18px; }
+    .q:last-child { margin-bottom: 0; }
+    .q-label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 14.5px; }
+    .req { color: #dc2626; }
+    .opt-list { display: flex; flex-direction: column; gap: 6px; }
+    label.opt { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+    label.opt:hover { background: #f1f5f9; }
+    input[type="text"], input[type="number"], textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; font-size: 14px; }
+    textarea { min-height: 76px; resize: vertical; }
+    .scale-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #f8fafc; padding: 10px 14px; border-radius: 8px; flex-wrap: wrap; }
+    .scale-opts { display: flex; gap: 14px; align-items: center; }
+    .scale-opts label { display: flex; flex-direction: column; align-items: center; font-size: 13px; cursor: pointer; }
+    table.grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.grid th, table.grid td { border: 1px solid var(--border); padding: 8px 6px; text-align: center; }
+    table.grid th:first-child, table.grid td:first-child { text-align: left; width: 42%; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .btn { border: none; border-radius: 9px; padding: 11px 18px; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+    .msg { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: #dcfce7; color: #166534; font-size: 14px; display: none; }
+    .msg.pending { background: #e0f2fe; color: #075985; }
+    .msg.error { background: #fee2e2; color: #991b1b; }
+    .inline-other { width: 220px !important; padding: 4px 8px !important; margin-left: 4px; }
+    @media print { .actions { display: none; } body { padding: 0; background: #fff; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Khảo sát Thói quen Sử dụng &amp; Sạc Thiết bị của Sinh viên (Vòng 1)</h1>
+      <p>Đồ án môn Tư duy Thiết kế &amp; Thiết kế Kỹ thuật (HUST 2026.1) · Thời gian điền: ~5 phút. Họ tên và MSSV chỉ dùng nội bộ để lọc trùng; khi đưa vào báo cáo sẽ được ẩn danh hoàn toàn.</p>
+    </div>
+
+    <form id="surveyForm">
+      <div class="card">
+        <div class="section-title">Xác nhận tham gia</div>
+        <div class="q">
+          <span class="q-label">0. Bạn có đồng ý cung cấp thông tin, lưu câu trả lời trong bảng tính riêng của nhóm và sử dụng câu trả lời (ẩn danh) trong báo cáo môn học không? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="consent" value="Đồng ý" required /> Đồng ý</label>
+            <label class="opt"><input type="radio" name="consent" value="Không đồng ý" /> Không đồng ý</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Phần 1 · Thông tin chung</div>
+        <div class="q">
+          <label class="q-label" for="q1">Câu 1. Họ và tên <span class="req">*</span></label>
+          <input id="q1" name="q1_fullname" type="text" required placeholder="Nhập họ và tên..." />
+        </div>
+        <div class="q">
+          <label class="q-label" for="q2">Câu 2. Mã số sinh viên (MSSV) <span class="req">*</span></label>
+          <input id="q2" name="q2_mssv" type="text" pattern="[0-9]{6,10}" required placeholder="VD: 20241234" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Phần 2 · Thói quen học tập và tình trạng pin</div>
+        <div class="q">
+          <span class="q-label">Câu 3. Mỗi tuần bạn học ở thư viện hoặc khu tự học của trường mấy buổi? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="q3_weekly_visits" value="Gần như không" required /> Gần như không</label>
+            <label class="opt"><input type="radio" name="q3_weekly_visits" value="Dưới 1 buổi" /> Dưới 1 buổi</label>
+            <label class="opt"><input type="radio" name="q3_weekly_visits" value="1–2 buổi" /> 1–2 buổi</label>
+            <label class="opt"><input type="radio" name="q3_weekly_visits" value="3–4 buổi" /> 3–4 buổi</label>
+            <label class="opt"><input type="radio" name="q3_weekly_visits" value="Từ 5 buổi trở lên" /> Từ 5 buổi trở lên</label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 4. Mỗi lần học ở đó, bạn thường ngồi bao lâu? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="q4_session_duration" value="Dưới 1 giờ" required /> Dưới 1 giờ</label>
+            <label class="opt"><input type="radio" name="q4_session_duration" value="1–2 giờ" /> 1–2 giờ</label>
+            <label class="opt"><input type="radio" name="q4_session_duration" value="2–4 giờ" /> 2–4 giờ</label>
+            <label class="opt"><input type="radio" name="q4_session_duration" value="4–6 giờ" /> 4–6 giờ</label>
+            <label class="opt"><input type="radio" name="q4_session_duration" value="Trên 6 giờ" /> Trên 6 giờ</label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 5. Bạn thường mang những thiết bị nào khi đi học? (Chọn nhiều) <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="checkbox" name="q5_devices" value="Điện thoại" /> Điện thoại</label>
+            <label class="opt"><input type="checkbox" name="q5_devices" value="Laptop" /> Laptop</label>
+            <label class="opt"><input type="checkbox" name="q5_devices" value="Máy tính bảng" /> Máy tính bảng</label>
+            <label class="opt"><input type="checkbox" name="q5_devices" value="Tai nghe không dây" /> Tai nghe không dây</label>
+            <label class="opt"><input type="checkbox" name="q5_devices" value="Đồng hồ thông minh" /> Đồng hồ thông minh</label>
+            <label class="opt"><input type="checkbox" name="q5_devices" value="Khác" /> Khác: <input type="text" class="inline-other" name="q5_other" placeholder="Ghi rõ..." /></label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 6. Thiết bị nào quan trọng nhất với việc học của bạn? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="q6_primary_device" value="Điện thoại" required /> Điện thoại</label>
+            <label class="opt"><input type="radio" name="q6_primary_device" value="Laptop" /> Laptop</label>
+            <label class="opt"><input type="radio" name="q6_primary_device" value="Máy tính bảng" /> Máy tính bảng</label>
+            <label class="opt"><input type="radio" name="q6_primary_device" value="Khác" /> Khác: <input type="text" class="inline-other" name="q6_other" placeholder="Ghi rõ..." /></label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 7. Trong 1 tháng gần đây, bao nhiêu lần thiết bị của bạn sắp hết pin (&lt;15%) hoặc hết hẳn khi đang ở trường? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="q7_low_battery_freq" value="Chưa lần nào" required /> Chưa lần nào</label>
+            <label class="opt"><input type="radio" name="q7_low_battery_freq" value="1–2 lần" /> 1–2 lần</label>
+            <label class="opt"><input type="radio" name="q7_low_battery_freq" value="3–5 lần" /> 3–5 lần</label>
+            <label class="opt"><input type="radio" name="q7_low_battery_freq" value="Hơn 5 lần" /> Hơn 5 lần</label>
+            <label class="opt"><input type="radio" name="q7_low_battery_freq" value="Gần như ngày nào cũng vậy" /> Gần như ngày nào cũng vậy</label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 8. Khi thiết bị sắp hết pin ở trường, bạn thường làm gì? (Chọn nhiều) <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="checkbox" name="q8_actions" value="Tìm ổ cắm gần chỗ đang ngồi" /> Tìm ổ cắm gần chỗ đang ngồi</label>
+            <label class="opt"><input type="checkbox" name="q8_actions" value="Đổi chỗ ngồi để gần ổ cắm" /> Đổi chỗ ngồi để gần ổ cắm</label>
+            <label class="opt"><input type="checkbox" name="q8_actions" value="Dùng sạc dự phòng của mình" /> Dùng sạc dự phòng của mình</label>
+            <label class="opt"><input type="checkbox" name="q8_actions" value="Mượn cáp / sạc dự phòng của bạn bè" /> Mượn cáp / sạc dự phòng của bạn bè</label>
+            <label class="opt"><input type="checkbox" name="q8_actions" value="Bật tiết kiệm pin, hạn chế dùng" /> Bật tiết kiệm pin, hạn chế dùng</label>
+            <label class="opt"><input type="checkbox" name="q8_actions" value="Về nhà / KTX để sạc" /> Về nhà / KTX để sạc</label>
+            <label class="opt"><input type="checkbox" name="q8_actions" value="Chấp nhận để máy hết pin" /> Chấp nhận để máy hết pin</label>
+            <label class="opt"><input type="checkbox" name="q8_actions" value="Khác" /> Khác: <input type="text" class="inline-other" name="q8_other" placeholder="Ghi rõ..." /></label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 9. Khi điện thoại hết pin ở trường, việc nào bị ảnh hưởng nhiều nhất? (Chọn tối đa 3) <span class="req">*</span></span>
+          <div class="opt-list" data-max="3">
+            <label class="opt"><input type="checkbox" name="q9_impacts" value="Tra cứu tài liệu, học online" /> Tra cứu tài liệu, học online</label>
+            <label class="opt"><input type="checkbox" name="q9_impacts" value="Liên lạc, làm việc nhóm" /> Liên lạc, làm việc nhóm</label>
+            <label class="opt"><input type="checkbox" name="q9_impacts" value="Điểm danh, làm bài trên điện thoại" /> Điểm danh, làm bài trên điện thoại</label>
+            <label class="opt"><input type="checkbox" name="q9_impacts" value="Thanh toán (ăn uống, gửi xe…)" /> Thanh toán (ăn uống, gửi xe…)</label>
+            <label class="opt"><input type="checkbox" name="q9_impacts" value="Vé gửi xe, thẻ hoặc mã QR điện tử" /> Vé gửi xe, thẻ hoặc mã QR điện tử</label>
+            <label class="opt"><input type="checkbox" name="q9_impacts" value="Chỉ đường, đi lại" /> Chỉ đường, đi lại</label>
+            <label class="opt"><input type="checkbox" name="q9_impacts" value="Giải trí" /> Giải trí</label>
+            <label class="opt"><input type="checkbox" name="q9_impacts" value="Khác" /> Khác: <input type="text" class="inline-other" name="q9_other" placeholder="Ghi rõ..." /></label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 10. Bạn thấy khó chịu thế nào khi thiết bị hết pin lúc đang học? <span class="req">*</span></span>
+          <div class="scale-row">
+            <span>1 = Không sao cả</span>
+            <div class="scale-opts">
+              <label><input type="radio" name="q10_annoyance" value="1" required />1</label>
+              <label><input type="radio" name="q10_annoyance" value="2" />2</label>
+              <label><input type="radio" name="q10_annoyance" value="3" />3</label>
+              <label><input type="radio" name="q10_annoyance" value="4" />4</label>
+              <label><input type="radio" name="q10_annoyance" value="5" />5</label>
+            </div>
+            <span>5 = Rất khó chịu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Phần 3 · Việc sạc thiết bị ở thư viện / khu tự học</div>
+        <div class="q">
+          <span class="q-label">Câu 11. Bạn có chọn chỗ ngồi dựa vào vị trí ổ cắm không? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="q11_seat_by_outlet" value="Luôn luôn" required /> Luôn luôn</label>
+            <label class="opt"><input type="radio" name="q11_seat_by_outlet" value="Thường xuyên" /> Thường xuyên</label>
+            <label class="opt"><input type="radio" name="q11_seat_by_outlet" value="Thỉnh thoảng" /> Thỉnh thoảng</label>
+            <label class="opt"><input type="radio" name="q11_seat_by_outlet" value="Không bao giờ" /> Không bao giờ</label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 12. Theo bạn, tìm được ổ cắm còn trống ở thư viện / khu tự học thì thế nào? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="q12_outlet_availability" value="Rất dễ" required /> Rất dễ</label>
+            <label class="opt"><input type="radio" name="q12_outlet_availability" value="Dễ" /> Dễ</label>
+            <label class="opt"><input type="radio" name="q12_outlet_availability" value="Bình thường" /> Bình thường</label>
+            <label class="opt"><input type="radio" name="q12_outlet_availability" value="Khó" /> Khó</label>
+            <label class="opt"><input type="radio" name="q12_outlet_availability" value="Rất khó" /> Rất khó</label>
+            <label class="opt"><input type="radio" name="q12_outlet_availability" value="Không để ý / chưa từng tìm" /> Không để ý / chưa từng tìm</label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 13. Khi cần rời chỗ (ăn trưa, đi vệ sinh, lấy sách…) mà máy đang sạc, bạn thường làm gì? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="checkbox" name="q13_leave_seat" value="Chưa gặp tình huống này" /> Chưa gặp tình huống này</label>
+            <label class="opt"><input type="checkbox" name="q13_leave_seat" value="Rút máy mang theo dù chưa sạc xong" /> Rút máy mang theo dù chưa sạc xong</label>
+            <label class="opt"><input type="checkbox" name="q13_leave_seat" value="Để máy lại tự sạc" /> Để máy lại tự sạc</label>
+            <label class="opt"><input type="checkbox" name="q13_leave_seat" value="Nhờ người bên cạnh trông giúp" /> Nhờ người bên cạnh trông giúp</label>
+            <label class="opt"><input type="checkbox" name="q13_leave_seat" value="Ngồi chờ sạc xong rồi mới đi" /> Ngồi chờ sạc xong rồi mới đi</label>
+            <label class="opt"><input type="checkbox" name="q13_leave_seat" value="Khác" /> Khác: <input type="text" class="inline-other" name="q13_other" placeholder="Ghi rõ..." /></label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 14. Khi để thiết bị đang sạc mà không có ai trông, bạn lo lắng ở mức nào? <span class="req">*</span></span>
+          <div class="scale-row">
+            <span>1 = Hoàn toàn yên tâm</span>
+            <div class="scale-opts">
+              <label><input type="radio" name="q14_worry_level" value="1" required />1</label>
+              <label><input type="radio" name="q14_worry_level" value="2" />2</label>
+              <label><input type="radio" name="q14_worry_level" value="3" />3</label>
+              <label><input type="radio" name="q14_worry_level" value="4" />4</label>
+              <label><input type="radio" name="q14_worry_level" value="5" />5</label>
+            </div>
+            <span>5 = Rất lo lắng</span>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 15. Nếu để máy sạc mà không ai trông, bạn lo nhất điều gì? (Chọn nhiều) <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="checkbox" name="q15_worries" value="Bị lấy cắp" /> Bị lấy cắp</label>
+            <label class="opt"><input type="checkbox" name="q15_worries" value="Người khác rút máy ra để sạc máy của họ" /> Người khác rút máy ra để sạc máy của họ</label>
+            <label class="opt"><input type="checkbox" name="q15_worries" value="Máy bị rơi, va đập, hỏng" /> Máy bị rơi, va đập, hỏng</label>
+            <label class="opt"><input type="checkbox" name="q15_worries" value="Bị xem trộm thông tin cá nhân" /> Bị xem trộm thông tin cá nhân</label>
+            <label class="opt"><input type="checkbox" name="q15_worries" value="Không lo gì" /> Không lo gì</label>
+            <label class="opt"><input type="checkbox" name="q15_worries" value="Khác" /> Khác: <input type="text" class="inline-other" name="q15_other" placeholder="Ghi rõ..." /></label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 16. Bạn đã từng mất đồ, hoặc biết người bị mất đồ, khi để sạc ở nơi công cộng chưa? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="q16_theft_exp" value="Bản thân tôi từng bị" required /> Bản thân tôi từng bị</label>
+            <label class="opt"><input type="radio" name="q16_theft_exp" value="Người quen của tôi từng bị" /> Người quen của tôi từng bị</label>
+            <label class="opt"><input type="radio" name="q16_theft_exp" value="Chỉ nghe nói" /> Chỉ nghe nói</label>
+            <label class="opt"><input type="radio" name="q16_theft_exp" value="Chưa từng" /> Chưa từng</label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 17. Bạn có bao giờ phải ngồi chờ máy sạc mà lỡ mất việc khác (lỡ giờ ăn, đến lớp muộn…) không? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="q17_missed_plans" value="Thường xuyên" required /> Thường xuyên</label>
+            <label class="opt"><input type="radio" name="q17_missed_plans" value="Thỉnh thoảng" /> Thỉnh thoảng</label>
+            <label class="opt"><input type="radio" name="q17_missed_plans" value="Hiếm khi" /> Hiếm khi</label>
+            <label class="opt"><input type="radio" name="q17_missed_plans" value="Chưa bao giờ" /> Chưa bao giờ</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Phần 4 · Sạc dự phòng và các dịch vụ đang có</div>
+        <div class="q">
+          <span class="q-label">Câu 18. Bạn có sạc dự phòng không? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="q18_own_powerbank" value="Có, và thường mang theo khi đi học" required /> Có, và thường mang theo khi đi học</label>
+            <label class="opt"><input type="radio" name="q18_own_powerbank" value="Có, nhưng hay quên hoặc ít khi mang" /> Có, nhưng hay quên hoặc ít khi mang</label>
+            <label class="opt"><input type="radio" name="q18_own_powerbank" value="Không có" /> Không có</label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 19. Nếu bạn không có hoặc ít mang sạc dự phòng, lý do là gì?</span>
+          <div class="opt-list">
+            <label class="opt"><input type="checkbox" name="q19_pb_barriers" value="Nặng, cồng kềnh" /> Nặng, cồng kềnh</label>
+            <label class="opt"><input type="checkbox" name="q19_pb_barriers" value="Hay quên sạc cho chính cục sạc dự phòng" /> Hay quên sạc cho chính cục sạc dự phòng</label>
+            <label class="opt"><input type="checkbox" name="q19_pb_barriers" value="Không có sẵn cáp phù hợp" /> Không có sẵn cáp phù hợp</label>
+            <label class="opt"><input type="checkbox" name="q19_pb_barriers" value="Thấy không cần thiết" /> Thấy không cần thiết</label>
+            <label class="opt"><input type="checkbox" name="q19_pb_barriers" value="Lo ngại cháy nổ" /> Lo ngại cháy nổ</label>
+            <label class="opt"><input type="checkbox" name="q19_pb_barriers" value="Chưa muốn mua" /> Chưa muốn mua</label>
+            <label class="opt"><input type="checkbox" name="q19_pb_barriers" value="Khác" /> Khác: <input type="text" class="inline-other" name="q19_other" placeholder="Ghi rõ..." /></label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 20. Bạn đã từng dùng hoặc biết đến những hình thức nào sau đây? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="checkbox" name="q20_existing_services" value="Thuê sạc dự phòng tại trạm (TTTM, quán cà phê…)" /> Thuê sạc dự phòng tại trạm (TTTM, quán cà phê…)</label>
+            <label class="opt"><input type="checkbox" name="q20_existing_services" value="Ổ cắm / trạm sạc công cộng" /> Ổ cắm / trạm sạc công cộng</label>
+            <label class="opt"><input type="checkbox" name="q20_existing_services" value="Tủ gửi đồ có khóa" /> Tủ gửi đồ có khóa</label>
+            <label class="opt"><input type="checkbox" name="q20_existing_services" value="Sạc nhờ ở quán, quầy dịch vụ" /> Sạc nhờ ở quán, quầy dịch vụ</label>
+            <label class="opt"><input type="checkbox" name="q20_existing_services" value="Chưa dùng / chưa biết hình thức nào" /> Chưa dùng / chưa biết hình thức nào</label>
+            <label class="opt"><input type="checkbox" name="q20_existing_services" value="Khác" /> Khác: <input type="text" class="inline-other" name="q20_other" placeholder="Ghi rõ..." /></label>
+          </div>
+        </div>
+        <div class="q">
+          <label class="q-label" for="q21">Câu 21. Nếu đã dùng, hãy kể ngắn gọn trải nghiệm của bạn: điều gì tiện, điều gì chưa tiện? (ghi tên dịch vụ nếu nhớ)</label>
+          <textarea id="q21" name="q21_service_experience" placeholder="Nhập trải nghiệm của bạn..."></textarea>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 22. Trong khoảng 1 năm qua, bạn đã chi tiền cho những gì liên quan đến pin, sạc? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="checkbox" name="q22_spending" value="Mua sạc dự phòng" /> Mua sạc dự phòng</label>
+            <label class="opt"><input type="checkbox" name="q22_spending" value="Mua thêm cáp hoặc củ sạc để mang tới trường" /> Mua thêm cáp hoặc củ sạc để mang tới trường</label>
+            <label class="opt"><input type="checkbox" name="q22_spending" value="Trả phí thuê sạc" /> Trả phí thuê sạc</label>
+            <label class="opt"><input type="checkbox" name="q22_spending" value="Thay pin điện thoại / laptop" /> Thay pin điện thoại / laptop</label>
+            <label class="opt"><input type="checkbox" name="q22_spending" value="Chưa chi gì" /> Chưa chi gì</label>
+            <label class="opt"><input type="checkbox" name="q22_spending" value="Khác" /> Khác: <input type="text" class="inline-other" name="q22_other" placeholder="Ghi rõ..." /></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Phần 5 · Mức độ đồng ý và câu chuyện thực tế</div>
+        <div class="q">
+          <span class="q-label">Câu 23. Bạn đồng ý với các nhận định sau ở mức nào? <span class="req">*</span></span>
+          <table class="grid">
+            <thead>
+              <tr>
+                <th>Nhận định</th>
+                <th>1<br/>Rất không ĐÝ</th>
+                <th>2<br/>Không ĐÝ</th>
+                <th>3<br/>Bình thường</th>
+                <th>4<br/>Đồng ý</th>
+                <th>5<br/>Rất đồng ý</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tôi muốn sạc thiết bị mà không phải ngồi trông</td>
+                <td><input type="radio" name="q23_1" value="1" required /></td><td><input type="radio" name="q23_1" value="2" /></td><td><input type="radio" name="q23_1" value="3" /></td><td><input type="radio" name="q23_1" value="4" /></td><td><input type="radio" name="q23_1" value="5" /></td>
+              </tr>
+              <tr>
+                <td>Tôi muốn có nguồn pin đi theo mình khi di chuyển trong trường</td>
+                <td><input type="radio" name="q23_2" value="1" required /></td><td><input type="radio" name="q23_2" value="2" /></td><td><input type="radio" name="q23_2" value="3" /></td><td><input type="radio" name="q23_2" value="4" /></td><td><input type="radio" name="q23_2" value="5" /></td>
+              </tr>
+              <tr>
+                <td>Số ổ cắm ở thư viện / khu tự học hiện nay là đủ</td>
+                <td><input type="radio" name="q23_3" value="1" required /></td><td><input type="radio" name="q23_3" value="2" /></td><td><input type="radio" name="q23_3" value="3" /></td><td><input type="radio" name="q23_3" value="4" /></td><td><input type="radio" name="q23_3" value="5" /></td>
+              </tr>
+              <tr>
+                <td>Tôi yên tâm để thiết bị ở nơi công cộng khi đang sạc</td>
+                <td><input type="radio" name="q23_4" value="1" required /></td><td><input type="radio" name="q23_4" value="2" /></td><td><input type="radio" name="q23_4" value="3" /></td><td><input type="radio" name="q23_4" value="4" /></td><td><input type="radio" name="q23_4" value="5" /></td>
+              </tr>
+              <tr>
+                <td>Tôi sẵn sàng trả một khoản nhỏ để không phải lo hết pin ở trường</td>
+                <td><input type="radio" name="q23_5" value="1" required /></td><td><input type="radio" name="q23_5" value="2" /></td><td><input type="radio" name="q23_5" value="3" /></td><td><input type="radio" name="q23_5" value="4" /></td><td><input type="radio" name="q23_5" value="5" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="q">
+          <label class="q-label" for="q24">Câu 24. Hãy kể lại lần gần nhất bạn gặp rắc rối vì thiết bị hết pin ở trường: chuyện gì đã xảy ra và bạn đã xử lý thế nào?</label>
+          <textarea id="q24" name="q24_last_incident" placeholder="Kể lại câu chuyện cụ thể của bạn..."></textarea>
+        </div>
+        <div class="q">
+          <label class="q-label" for="q25">Câu 25. Nếu được thay đổi một điều về chuyện pin, sạc khi học ở trường, bạn muốn điều gì?</label>
+          <textarea id="q25" name="q25_wish" placeholder="Mong muốn của bạn..."></textarea>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 26. Bạn có sẵn sàng tham gia một buổi trò chuyện 10–15 phút, hoặc xem và góp ý bản phác thảo của nhóm sau này không? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="q26_followup" value="Có" required /> Có</label>
+            <label class="opt"><input type="radio" name="q26_followup" value="Không" /> Không</label>
+          </div>
+        </div>
+        <div class="q">
+          <label class="q-label" for="q27">Câu 27. Nếu có, hãy để lại email hoặc số điện thoại để nhóm liên hệ:</label>
+          <input id="q27" name="q27_contact" type="text" placeholder="Email hoặc SĐT (không bắt buộc)" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Gửi và lưu câu trả lời</button>
+        <button type="button" class="btn btn-primary" onclick="exportResult('json')">⬇ Tải file kết quả (.json) gửi lại cho nhóm</button>
+        <button type="button" class="btn btn-outline" onclick="exportResult('copy')">📋 Copy câu trả lời dạng văn bản</button>
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨 In / Lưu PDF</button>
+      </div>
+      <div id="msg" class="msg" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-max="3"] input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const checked = document.querySelectorAll('[data-max="3"] input[type="checkbox"]:checked');
+        if (checked.length > 3) { cb.checked = false; alert('Câu 9 chỉ được chọn tối đa 3 đáp án.'); }
+      });
+    });
+
+    function collectData() {
+      const form = document.getElementById('surveyForm');
+      if (!form.reportValidity()) return null;
+      const fd = new FormData(form);
+      const data = { form_name: "Vong_1_Khao_sat_Dong_cam", submitted_at: new Date().toISOString(), answers: {} };
+      for (const [k, v] of fd.entries()) {
+        if (data.answers[k]) {
+          data.answers[k] = Array.isArray(data.answers[k]) ? [...data.answers[k], v] : [data.answers[k], v];
+        } else {
+          data.answers[k] = v;
+        }
+      }
+      return data;
+    }
+
+    function exportResult(mode) {
+      const data = collectData();
+      if (!data) return;
+      const msg = document.getElementById('msg');
+      if (mode === 'json') {
+        const mssv = (data.answers.q2_mssv || 'SV').replace(/[^a-zA-Z0-9]/g, '');
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Form1_${mssv}.json`;
+        a.click();
+        msg.style.display = 'block';
+        msg.textContent = `Đã tải xuống Form1_${mssv}.json. Hãy gửi file này lại cho thành viên nhóm!`;
+      } else {
+        const lines = Object.entries(data.answers).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join('; ') : v}`);
+        navigator.clipboard.writeText(lines.join('\n')).then(() => {
+          msg.style.display = 'block';
+          msg.textContent = 'Đã copy toàn bộ câu trả lời vào bộ nhớ tạm! Bạn có thể dán (Ctrl+V) gửi cho nhóm.';
+        });
+      }
+    }
+  </script>
+  <script src="submission-client.js"></script>
+</body>
+</html>

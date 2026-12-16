@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biểu mẫu 2 · Kiểm tra Concept Trạm Sạc Đa Năng 2 Hướng</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --primary: #0ea5e9; --text: #0f172a; }
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px 16px 64px; line-height: 1.5; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .hero { background: linear-gradient(135deg, #0f172a, #0369a1); color: #fff; padding: 24px 28px; border-radius: 14px; margin-bottom: 18px; }
+    .hero h1 { margin: 0 0 8px; font-size: 22px; }
+    .hero p { margin: 0; font-size: 14px; opacity: 0.92; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 14px; }
+    .section-title { font-size: 16px; font-weight: 700; color: #0369a1; border-bottom: 2px solid #e0f2fe; padding-bottom: 8px; margin: 0 0 14px; }
+    .concept-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    .concept-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; font-size: 13.5px; }
+    @media (max-width: 640px) { .concept-box { grid-template-columns: 1fr; } }
+    .q { margin-bottom: 16px; }
+    .q-label { display: block; font-weight: 600; margin-bottom: 7px; font-size: 14.5px; }
+    .req { color: #dc2626; }
+    .opt-list { display: flex; flex-direction: column; gap: 6px; }
+    label.opt { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+    input[type="text"], textarea, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; font-size: 14px; }
+    textarea { min-height: 70px; resize: vertical; }
+    table.grid { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.grid th, table.grid td { border: 1px solid var(--border); padding: 8px 6px; text-align: center; }
+    table.grid th:first-child, table.grid td:first-child { text-align: left; width: 48%; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .btn { border: none; border-radius: 9px; padding: 11px 18px; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+    .msg { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: #dcfce7; color: #166534; font-size: 14px; display: none; }
+    .msg.pending { background: #e0f2fe; color: #075985; }
+    .msg.error { background: #fee2e2; color: #991b1b; }
+    @media print { .actions { display: none; } body { padding: 0; background: #fff; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Phiếu Kiểm tra &amp; Phản hồi Concept Trạm Sạc Đa Năng (Vòng 2)</h1>
+      <p>Dùng sau khi cho người dùng xem bản phác thảo / storyboard (v1 hoặc v2). Thời gian: ~10 phút.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Tóm tắt Concept để người tham gia xem trước</div>
+      <p style="margin:0 0 8px;font-size:14px;">Nhóm đề xuất đặt <strong>Trạm hỗ trợ sạc đa năng tự động</strong> tại thư viện/khu tự học với 18 ngăn phục vụ 2 tình huống:</p>
+      <div class="concept-box">
+        <div class="concept-item">
+          <strong>🔋 Hướng 1 — Khu A (10 ngăn A01–A10): Mượn củ sạc mang đi</strong><br/>
+          Quẹt thẻ SV/MSSV → Trả 5.000đ (QR hoặc Ví SV) → Nhận củ sạc 20.000 mAh (pin &gt;70%, đủ 3 đầu cáp) → Dùng tối đa 6 giờ rồi trả vào ngăn trống.
+        </div>
+        <div class="concept-item">
+          <strong>🔒 Hướng 2 — Khu B (8 ngăn B01–B08): Sạc tại chỗ trong tủ kính</strong><br/>
+          Quẹt thẻ SV/MSSV + đặt PIN 4 số (tùy chọn) → Cắm máy trong ngăn cửa kính trong suốt → Đóng cửa khóa tự động → Quay lại xác thực đúng chủ để lấy máy.
+        </div>
+      </div>
+    </div>
+
+    <form id="conceptForm">
+      <div class="card">
+        <div class="section-title">Phần 1 · Thông tin người tham gia</div>
+        <div class="q">
+          <label class="q-label">Mã phiếu / Họ tên (hoặc Năm học &amp; Ngành) <span class="req">*</span></label>
+          <input name="respondent_info" type="text" required placeholder="VD: KT01 - SV năm 2, Điện - Tự động hóa" />
+        </div>
+        <div class="q">
+          <span class="q-label">Phiên bản phác thảo/storyboard đã xem: <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="version_viewed" value="v1" required /> Bản v1</label>
+            <label class="opt"><input type="radio" name="version_viewed" value="v2" /> Bản v2 (sau chỉnh sửa)</label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Bạn đồng ý để nhóm lưu câu trả lời trong bảng tính riêng và trích dẫn phản hồi ẩn danh vào báo cáo? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="consent" value="Đồng ý" required /> Đồng ý</label>
+            <label class="opt"><input type="radio" name="consent" value="Không đồng ý" /> Không đồng ý</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Phần 2 · Kiểm tra mức độ dễ hiểu &amp; tính năng cốt lõi</div>
+        <div class="q">
+          <label class="q-label">Câu 1. Khi nhìn phác thảo &amp; storyboard, theo bạn trạm này dùng để làm gì và hoạt động ra sao?</label>
+          <textarea name="c1_comprehension" placeholder="Mô tả lại bằng lời của bạn..."></textarea>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 2. Nếu điện thoại chỉ còn 5% pin và bạn cần di chuyển, hoặc cần đi ăn trưa, bạn sẽ chọn hướng nào? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="c2_choice" value="Hiểu rõ khi nào dùng Hướng 1, khi nào dùng Hướng 2" required /> Hiểu rõ khi nào chọn mượn củ sạc (Khu A) và khi nào gửi tủ kính (Khu B)</label>
+            <label class="opt"><input type="radio" name="c2_choice" value="Còn phân vân / nhầm lẫn giữa 2 hướng" /> Còn phân vân / nhầm lẫn giữa 2 hướng</label>
+            <label class="opt"><input type="radio" name="c2_choice" value="Chỉ muốn dùng 1 trong 2 hướng" /> Chỉ quan tâm dùng 1 trong 2 hướng</label>
+          </div>
+          <textarea name="c2_reason" style="margin-top:8px;" placeholder="Giải thích thêm lý do..."></textarea>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 3. Khi điện thoại đã sập nguồn hẳn, việc quẹt thẻ SV / nhập MSSV trực tiếp tại trạm có thuận tiện không? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="c3_offline_auth" value="Rất thuận tiện" required /> Rất thuận tiện</label>
+            <label class="opt"><input type="radio" name="c3_offline_auth" value="Chấp nhận được" /> Chấp nhận được</label>
+            <label class="opt"><input type="radio" name="c3_offline_auth" value="Bất tiện (nêu lý do bên dưới)" /> Bất tiện</label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 4. Với mức phí 5.000đ/lượt mượn (tối đa 6 giờ, quá hạn có email nhắc), bạn thấy thế nào? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="c4_pricing" value="Hợp lý" required /> Hợp lý</label>
+            <label class="opt"><input type="radio" name="c4_pricing" value="Hơi cao (muốn mức thấp hơn hoặc miễn phí 1-2h đầu)" /> Hơi cao</label>
+            <label class="opt"><input type="radio" name="c4_pricing" value="Thời hạn 6 giờ chưa đủ" /> Thời hạn 6 giờ chưa đủ</label>
+            <label class="opt"><input type="radio" name="c4_pricing" value="Ý kiến khác" /> Ý kiến khác (ghi rõ ở câu sau)</label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Câu 5. Gửi máy vào tủ kính khóa bằng Thẻ SV + mã PIN 4 số: bạn có yên tâm để máy lại rồi đi ăn trưa không? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="c5_locker_trust" value="Yên tâm" required /> Yên tâm</label>
+            <label class="opt"><input type="radio" name="c5_locker_trust" value="Phân vân (cần thêm camera / màn che / cảm biến)" /> Phân vân</label>
+            <label class="opt"><input type="radio" name="c5_locker_trust" value="Không yên tâm" /> Không yên tâm</label>
+          </div>
+          <textarea name="c5_worry_detail" style="margin-top:8px;" placeholder="Điều gì làm bạn còn lo (nếu có)?"></textarea>
+        </div>
+        <div class="q">
+          <label class="q-label">Câu 6. Nhận xét về vị trí đặt trạm trong thư viện, kích thước/tầm với màn hình và vấn đề vệ sinh khi dùng chung:</label>
+          <textarea name="c6_ergonomics_hygiene" placeholder="Nên đặt ở đâu? Chiều cao có vừa tầm không? Có lo ngại vệ sinh tay nắm/cáp sạc không?"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Phần 3 · Chấm điểm &amp; Lưới phản hồi (1 = Rất thấp, 5 = Rất cao)</div>
+        <div class="q">
+          <table class="grid">
+            <thead>
+              <tr><th>Tiêu chí đánh giá</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dễ hiểu cách dùng</td><td><input type="radio" name="rate_clarity" value="1" required/></td><td><input type="radio" name="rate_clarity" value="2"/></td><td><input type="radio" name="rate_clarity" value="3"/></td><td><input type="radio" name="rate_clarity" value="4"/></td><td><input type="radio" name="rate_clarity" value="5"/></td></tr>
+              <tr><td>Hữu ích với nhu cầu của bạn</td><td><input type="radio" name="rate_useful" value="1" required/></td><td><input type="radio" name="rate_useful" value="2"/></td><td><input type="radio" name="rate_useful" value="3"/></td><td><input type="radio" name="rate_useful" value="4"/></td><td><input type="radio" name="rate_useful" value="5"/></td></tr>
+              <tr><td>Yên tâm để máy trong tủ kính</td><td><input type="radio" name="rate_trust" value="1" required/></td><td><input type="radio" name="rate_trust" value="2"/></td><td><input type="radio" name="rate_trust" value="3"/></td><td><input type="radio" name="rate_trust" value="4"/></td><td><input type="radio" name="rate_trust" value="5"/></td></tr>
+              <tr><td>Kích thước, vị trí đặt hợp lý</td><td><input type="radio" name="rate_ergo" value="1" required/></td><td><input type="radio" name="rate_ergo" value="2"/></td><td><input type="radio" name="rate_ergo" value="3"/></td><td><input type="radio" name="rate_ergo" value="4"/></td><td><input type="radio" name="rate_ergo" value="5"/></td></tr>
+              <tr><td>Sẵn sàng sử dụng nếu có ở thư viện</td><td><input type="radio" name="rate_adopt" value="1" required/></td><td><input type="radio" name="rate_adopt" value="2"/></td><td><input type="radio" name="rate_adopt" value="3"/></td><td><input type="radio" name="rate_adopt" value="4"/></td><td><input type="radio" name="rate_adopt" value="5"/></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="q">
+          <label class="q-label">Câu 7. Bạn thích nhất điều gì ở concept này?</label>
+          <textarea name="c7_likes" placeholder="Điểm bạn thấy hay/tiện nhất..."></textarea>
+        </div>
+        <div class="q">
+          <label class="q-label">Câu 8. Điểm bạn không thích / chỗ hiểu sai / nếu được sửa 1 điều bạn sẽ sửa gì?</label>
+          <textarea name="c8_improvements" placeholder="Đề xuất chỉnh sửa cho bản v2..."></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Gửi và lưu câu trả lời</button>
+        <button type="button" class="btn btn-primary" onclick="exportResult('json')">⬇ Tải file kết quả (.json) gửi lại cho nhóm</button>
+        <button type="button" class="btn btn-outline" onclick="exportResult('copy')">📋 Copy câu trả lời</button>
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨 In / Lưu PDF</button>
+      </div>
+      <div id="msg" class="msg" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <script>
+    function exportResult(mode) {
+      const form = document.getElementById('conceptForm');
+      if (!form.reportValidity()) return;
+      const fd = new FormData(form);
+      const data = { form_name: "Vong_2_Kiem_tra_Concept", submitted_at: new Date().toISOString(), answers: Object.fromEntries(fd.entries()) };
+      const msg = document.getElementById('msg');
+      if (mode === 'json') {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Form2_Concept_${Date.now()}.json`;
+        a.click();
+        msg.style.display = 'block';
+        msg.textContent = 'Đã tải file kết quả Form 2 (.json). Cảm ơn bạn đã góp ý!';
+      } else {
+        const lines = Object.entries(data.answers).map(([k, v]) => `${k}: ${v}`);
+        navigator.clipboard.writeText(lines.join('\n')).then(() => {
+          msg.style.display = 'block';
+          msg.textContent = 'Đã copy toàn bộ phản hồi vào bộ nhớ tạm!';
+        });
+      }
+    }
+  </script>
+  <script src="submission-client.js"></script>
+</body>
+</html>

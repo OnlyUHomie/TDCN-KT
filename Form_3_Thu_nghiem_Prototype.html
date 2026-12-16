@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biểu mẫu 3 · Thử nghiệm Prototype &amp; Đánh giá Trải nghiệm (UX)</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --primary: #16a34a; --text: #0f172a; }
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px 16px 64px; line-height: 1.5; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .hero { background: linear-gradient(135deg, #065f46, #16a34a); color: #fff; padding: 24px 28px; border-radius: 14px; margin-bottom: 18px; }
+    .hero h1 { margin: 0 0 8px; font-size: 22px; }
+    .hero p { margin: 0; font-size: 14px; opacity: 0.92; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 14px; }
+    .section-title { font-size: 16px; font-weight: 700; color: #065f46; border-bottom: 2px solid #dcfce7; padding-bottom: 8px; margin: 0 0 14px; }
+    .q { margin-bottom: 16px; }
+    .q-label { display: block; font-weight: 600; margin-bottom: 7px; font-size: 14.5px; }
+    .req { color: #dc2626; }
+    .opt-list { display: flex; flex-direction: column; gap: 6px; }
+    label.opt { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+    input[type="text"], input[type="number"], textarea, select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; font-size: 14px; }
+    textarea { min-height: 70px; resize: vertical; }
+    table.grid { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
+    table.grid th, table.grid td { border: 1px solid var(--border); padding: 8px 6px; text-align: center; }
+    table.grid th:first-child, table.grid td:first-child { text-align: left; }
+    .task-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 10px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .btn { border: none; border-radius: 9px; padding: 11px 18px; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+    .msg { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: #dcfce7; color: #166534; font-size: 14px; display: none; }
+    .msg.pending { background: #e0f2fe; color: #075985; }
+    .msg.error { background: #fee2e2; color: #991b1b; }
+    @media print { .actions { display: none; } body { padding: 0; background: #fff; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Phiếu Thử nghiệm Prototype &amp; Đánh giá Trải nghiệm UX (Vòng 3)</h1>
+      <p>Dùng khi sinh viên trực tiếp thao tác 4 nhiệm vụ trên giao diện Kiosk Web App. Mục tiêu: ≤ 45 giây/nhiệm vụ, mức hài lòng ≥ 80%.</p>
+    </div>
+
+    <form id="uxForm">
+      <div class="card">
+        <div class="section-title">Thông tin buổi thử nghiệm</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="q">
+            <label class="q-label">Mã người thử nghiệm &amp; Năm/Ngành <span class="req">*</span></label>
+            <input name="participant_id" type="text" required placeholder="VD: TN01 - SV năm 3, CNTT" />
+          </div>
+          <div class="q">
+            <label class="q-label">MSSV mẫu đã dùng trên Kiosk</label>
+            <input name="demo_mssv" type="text" value="20241001" />
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Đồng ý cho nhóm lưu câu trả lời trong bảng tính riêng, ghi nhận thời gian thao tác và dùng phản hồi ẩn danh trong báo cáo? <span class="req">*</span></span>
+          <div class="opt-list">
+            <label class="opt"><input type="radio" name="consent" value="Đồng ý" required /> Đồng ý</label>
+            <label class="opt"><input type="radio" name="consent" value="Không đồng ý" /> Không đồng ý</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Phần A · Kết quả thực hiện 4 nhiệm vụ (Người bấm giờ / Tự ghi)</div>
+        <div class="task-box">
+          <strong>Hướng dẫn 4 nhiệm vụ trên màn hình Kiosk (thanh toán bằng Ví SV mẫu):</strong><br/>
+          • <strong>NV1:</strong> Mượn sạc dự phòng Khu A (Đăng nhập → Mượn củ sạc → Ví SV → Xác nhận rút sạc).<br/>
+          • <strong>NV2:</strong> Trả sạc dự phòng Khu A (Xác nhận trả đúng ID và đóng cửa).<br/>
+          • <strong>NV3:</strong> Gửi máy vào tủ kính Khu B (Chọn ngăn trống → Đặt PIN 4 số → Xác nhận đóng cửa).<br/>
+          • <strong>NV4:</strong> Lấy máy ra từ tủ kính Khu B (Đăng nhập → Nhập PIN → Mở ngăn lấy máy).
+        </div>
+        <table class="grid">
+          <thead>
+            <tr>
+              <th>Nhiệm vụ</th>
+              <th>Thời gian (giây)</th>
+              <th>Mức độ hoàn thành</th>
+              <th>Số lần bấm sai / ngập ngừng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NV1 · Mượn sạc dự phòng</td>
+              <td><input type="number" name="nv1_sec" min="1" max="600" placeholder="VD: 28" /></td>
+              <td>
+                <select name="nv1_status">
+                  <option value="Tự làm hoàn thành">Tự làm hoàn thành</option>
+                  <option value="Cần trợ giúp">Cần trợ giúp</option>
+                  <option value="Không hoàn thành">Không hoàn thành</option>
+                </select>
+              </td>
+              <td><input type="number" name="nv1_errors" min="0" value="0" /></td>
+            </tr>
+            <tr>
+              <td>NV2 · Trả sạc dự phòng</td>
+              <td><input type="number" name="nv2_sec" min="1" max="600" placeholder="VD: 15" /></td>
+              <td>
+                <select name="nv2_status">
+                  <option value="Tự làm hoàn thành">Tự làm hoàn thành</option>
+                  <option value="Cần trợ giúp">Cần trợ giúp</option>
+                  <option value="Không hoàn thành">Không hoàn thành</option>
+                </select>
+              </td>
+              <td><input type="number" name="nv2_errors" min="0" value="0" /></td>
+            </tr>
+            <tr>
+              <td>NV3 · Gửi máy tủ kính</td>
+              <td><input type="number" name="nv3_sec" min="1" max="600" placeholder="VD: 24" /></td>
+              <td>
+                <select name="nv3_status">
+                  <option value="Tự làm hoàn thành">Tự làm hoàn thành</option>
+                  <option value="Cần trợ giúp">Cần trợ giúp</option>
+                  <option value="Không hoàn thành">Không hoàn thành</option>
+                </select>
+              </td>
+              <td><input type="number" name="nv3_errors" min="0" value="0" /></td>
+            </tr>
+            <tr>
+              <td>NV4 · Lấy máy ra</td>
+              <td><input type="number" name="nv4_sec" min="1" max="600" placeholder="VD: 16" /></td>
+              <td>
+                <select name="nv4_status">
+                  <option value="Tự làm hoàn thành">Tự làm hoàn thành</option>
+                  <option value="Cần trợ giúp">Cần trợ giúp</option>
+                  <option value="Không hoàn thành">Không hoàn thành</option>
+                </select>
+              </td>
+              <td><input type="number" name="nv4_errors" min="0" value="0" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Phần B · Bảng đánh giá hài lòng (Người dùng tự chấm)</div>
+        <p style="font-size:13px;color:#64748b;margin-top:0;">1 = Rất không đồng ý · 2 = Không đồng ý · 3 = Bình thường · 4 = Đồng ý · 5 = Rất đồng ý</p>
+        <table class="grid">
+          <thead>
+            <tr><th>Nhận định</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1. Tôi dễ dàng tìm thấy chức năng mình cần</td><td><input type="radio" name="ux_1" value="1" required/></td><td><input type="radio" name="ux_1" value="2"/></td><td><input type="radio" name="ux_1" value="3"/></td><td><input type="radio" name="ux_1" value="4"/></td><td><input type="radio" name="ux_1" value="5"/></td></tr>
+            <tr><td>2. Tôi luôn biết bước tiếp theo phải làm gì</td><td><input type="radio" name="ux_2" value="1" required/></td><td><input type="radio" name="ux_2" value="2"/></td><td><input type="radio" name="ux_2" value="3"/></td><td><input type="radio" name="ux_2" value="4"/></td><td><input type="radio" name="ux_2" value="5"/></td></tr>
+            <tr><td>3. Chữ, nút bấm và màu trạng thái rõ ràng, dễ đọc</td><td><input type="radio" name="ux_3" value="1" required/></td><td><input type="radio" name="ux_3" value="2"/></td><td><input type="radio" name="ux_3" value="3"/></td><td><input type="radio" name="ux_3" value="4"/></td><td><input type="radio" name="ux_3" value="5"/></td></tr>
+            <tr><td>4. Tôi yên tâm khi gửi điện thoại vào tủ kính khóa bằng thẻ SV + PIN</td><td><input type="radio" name="ux_4" value="1" required/></td><td><input type="radio" name="ux_4" value="2"/></td><td><input type="radio" name="ux_4" value="3"/></td><td><input type="radio" name="ux_4" value="4"/></td><td><input type="radio" name="ux_4" value="5"/></td></tr>
+            <tr><td>5. Thời gian thao tác chấp nhận được</td><td><input type="radio" name="ux_5" value="1" required/></td><td><input type="radio" name="ux_5" value="2"/></td><td><input type="radio" name="ux_5" value="3"/></td><td><input type="radio" name="ux_5" value="4"/></td><td><input type="radio" name="ux_5" value="5"/></td></tr>
+            <tr><td>6. Tôi sẽ dùng trạm này nếu có ở thư viện</td><td><input type="radio" name="ux_6" value="1" required/></td><td><input type="radio" name="ux_6" value="2"/></td><td><input type="radio" name="ux_6" value="3"/></td><td><input type="radio" name="ux_6" value="4"/></td><td><input type="radio" name="ux_6" value="5"/></td></tr>
+            <tr><td><strong>7. Nhìn chung tôi hài lòng với trải nghiệm</strong></td><td><input type="radio" name="ux_7_overall" value="1" required/></td><td><input type="radio" name="ux_7_overall" value="2"/></td><td><input type="radio" name="ux_7_overall" value="3"/></td><td><input type="radio" name="ux_7_overall" value="4"/></td><td><input type="radio" name="ux_7_overall" value="5"/></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Phần C · Câu hỏi mở góp ý sửa giao diện</div>
+        <div class="q">
+          <label class="q-label">1. Chỗ nào khó nhất / gây lúng túng nhất khi thao tác?</label>
+          <textarea name="open_hardest" placeholder="Nhập nhận xét..."></textarea>
+        </div>
+        <div class="q">
+          <label class="q-label">2. Chỗ nào bạn thấy tốt, dễ dùng nhất?</label>
+          <textarea name="open_best" placeholder="Nhập nhận xét..."></textarea>
+        </div>
+        <div class="q">
+          <label class="q-label">3. Bạn muốn nhóm thay đổi điều gì trên giao diện Kiosk?</label>
+          <textarea name="open_change" placeholder="Nhập đề xuất chỉnh sửa..."></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Gửi và lưu câu trả lời</button>
+        <button type="button" class="btn btn-primary" onclick="exportResult('json')">⬇ Tải file kết quả (.json) gửi lại cho nhóm</button>
+        <button type="button" class="btn btn-outline" onclick="exportResult('copy')">📋 Copy kết quả</button>
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨 In / Lưu PDF</button>
+      </div>
+      <div id="msg" class="msg" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <script>
+    function exportResult(mode) {
+      const form = document.getElementById('uxForm');
+      if (!form.reportValidity()) return;
+      const fd = new FormData(form);
+      const data = { form_name: "Vong_3_Thu_nghiem_Prototype", submitted_at: new Date().toISOString(), answers: Object.fromEntries(fd.entries()) };
+      const msg = document.getElementById('msg');
+      if (mode === 'json') {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Form3_UX_${Date.now()}.json`;
+        a.click();
+        msg.style.display = 'block';
+        msg.textContent = 'Đã tải file kết quả Form 3 (.json). Cảm ơn bạn đã thử nghiệm!';
+      } else {
+        const lines = Object.entries(data.answers).map(([k, v]) => `${k}: ${v}`);
+        navigator.clipboard.writeText(lines.join('\n')).then(() => {
+          msg.style.display = 'block';
+          msg.textContent = 'Đã copy toàn bộ kết quả thử nghiệm vào bộ nhớ tạm!';
+        });
+      }
+    }
+  </script>
+  <script src="submission-client.js"></script>
+</body>
+</html>
