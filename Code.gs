@@ -215,9 +215,11 @@ function responsePage(requestId, ok) {
     requestId: requestId,
     ok: ok
   });
-  const html = '<!doctype html><html><body><script>window.top.postMessage(' +
-    message +
-    ', "*");</script></body></html>';
+  const html = '<!doctype html><html><body><script>' +
+    'const result=' + message + ';' +
+    'window.top.postMessage(result,"*");' +
+    'if(window.parent!==window.top)window.parent.postMessage(result,"*");' +
+    '</script></body></html>';
   return HtmlService.createHtmlOutput(html)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }

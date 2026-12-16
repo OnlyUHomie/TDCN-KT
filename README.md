@@ -11,7 +11,7 @@
 
 Ứng dụng web nhận dữ liệu từ bất kỳ ai có URL. Không dùng nó cho dữ liệu nhạy cảm; không chia sẻ công khai Google Sheet. Nếu tài khoản trường không cho phép chọn “Bất kỳ ai”, cần dùng tài khoản được phép triển khai web app công khai.
 
-Nếu đã triển khai trước đó rồi sửa `Code.gs`, vào **Triển khai → Quản lý các tùy chọn triển khai**, bấm biểu tượng bút chì ở deployment web app, chọn **Phiên bản mới**, rồi bấm **Triển khai** để cập nhật mà giữ URL hiện tại.
+Nếu đã triển khai trước đó rồi sửa `Code.gs`, vào **Triển khai → Quản lý các tùy chọn triển khai**, bấm biểu tượng bút chì ở deployment web app, chọn **Phiên bản mới**, rồi bấm **Triển khai** để cập nhật mà giữ URL hiện tại. Sau khi phát hành phiên bản mới, kiểm tra lại URL `/exec` còn đúng; nếu tạo deployment Web App mới và URL đổi, cập nhật URL trong `submission-client.js` rồi tải lên repo.
 
 ## 2. Cấu hình trang form
 

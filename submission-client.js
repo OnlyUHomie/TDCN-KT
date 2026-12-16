@@ -65,13 +65,11 @@
 
   window.addEventListener('message', event => {
     if (!activeFrame) return;
-    const fromAppsScript = event.origin === 'null' ||
-      event.origin === 'https://script.google.com' ||
-      event.origin === 'https://script.googleusercontent.com' ||
-      event.origin.endsWith('.script.googleusercontent.com');
-    if (event.source !== activeFrame.contentWindow && !fromAppsScript) return;
     const result = event.data;
-    if (!result || result.type !== 'survey-submit-result' || result.requestId !== activeRequestId) return;
+    if (!result ||
+        result.type !== 'survey-submit-result' ||
+        result.requestId !== activeRequestId ||
+        typeof result.ok !== 'boolean') return;
     finishSubmission(result.ok === true);
   });
 
