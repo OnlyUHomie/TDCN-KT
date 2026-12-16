@@ -30,6 +30,38 @@ const FORM_FIELDS = {
   ]
 };
 
+function doGet(e) {
+  const callback = String(e && e.parameter && e.parameter.callback || '');
+  const requestId = String(e && e.parameter && e.parameter.check_id || '');
+  if (!/^[$A-Z_a-z][$\w]{0,159}$/.test(callback) || !/^[\w-]{1,100}$/.test(requestId)) {
+    throw new Error('Invalid submission status request');
+  }
+
+  try {
+    const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+    if (!spreadsheet) throw new Error('No bound spreadsheet');
+
+    let found = false;
+    Object.keys(FORM_SHEETS).some(formName => {
+      const sheet = spreadsheet.getSheetByName(FORM_SHEETS[formName]);
+      if (!sheet || sheet.getLastRow() < 2) return false;
+
+      const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+      const idColumn = headers.indexOf('submission_id') + 1;
+      if (!idColumn) return false;
+
+      const ids = sheet.getRange(2, idColumn, sheet.getLastRow() - 1, 1).getValues();
+      found = ids.some(row => String(row[0]) === requestId);
+      return found;
+    });
+
+    return statusResponse(callback, found);
+  } catch (error) {
+    console.error(error && error.stack ? error.stack : error);
+    return statusResponse(callback, false);
+  }
+}
+
 function doPost(e) {
   let requestId = '';
   try {
@@ -77,15 +109,26 @@ function doPost(e) {
       });
       sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
 
-      const values = {
-        submitted_at: new Date().toISOString(),
-        form_name: payload.form_name,
-        submission_id: requestId
-      };
-      answerKeys.forEach(key => {
-        values[key] = safeCellValue(payload.answers[key]);
-      });
-      sheet.appendRow(headers.map(header => values[header] === undefined ? '' : values[header]));
+      const idColumn = headers.indexOf('submission_id') + 1;
+      const lastRow = sheet.getLastRow();
+      let alreadySaved = false;
+      if (lastRow > 1) {
+        alreadySaved = sheet.getRange(2, idColumn, lastRow - 1, 1)
+          .getValues()
+          .some(row => String(row[0]) === requestId);
+      }
+
+      if (!alreadySaved) {
+        const values = {
+          submitted_at: new Date().toISOString(),
+          form_name: payload.form_name,
+          submission_id: requestId
+        };
+        answerKeys.forEach(key => {
+          values[key] = safeCellValue(payload.answers[key]);
+        });
+        sheet.appendRow(headers.map(header => values[header] === undefined ? '' : values[header]));
+      }
       rebuildSummary(spreadsheet);
     } finally {
       lock.releaseLock();
@@ -222,4 +265,10 @@ function responsePage(requestId, ok) {
     '</script></body></html>';
   return HtmlService.createHtmlOutput(html)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function statusResponse(callback, found) {
+  const result = JSON.stringify({ found: found });
+  return ContentService.createTextOutput(callback + '(' + result + ');')
+    .setMimeType(ContentService.MimeType.JAVASCRIPT);
 }

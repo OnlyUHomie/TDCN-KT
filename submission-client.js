@@ -17,6 +17,10 @@
   let activeFrame = null;
   let activeRequestId = null;
   let timeoutId = null;
+  let statusPollId = null;
+  let statusCheckPending = false;
+  let activeStatusScript = null;
+  let activeStatusCallback = null;
 
   function showMessage(text, state) {
     message.textContent = text;
@@ -39,8 +43,44 @@
     return answers;
   }
 
+  function cleanupStatusCheck() {
+    if (activeStatusScript) {
+      activeStatusScript.onload = null;
+      activeStatusScript.onerror = null;
+      activeStatusScript.remove();
+      activeStatusScript = null;
+    }
+    if (activeStatusCallback) {
+      delete window[activeStatusCallback];
+      activeStatusCallback = null;
+    }
+    statusCheckPending = false;
+  }
+
+  function checkSubmissionStatus() {
+    if (!activeRequestId || statusCheckPending) return;
+
+    statusCheckPending = true;
+    const callbackName = `__surveyCheck_${activeRequestId.replace(/[^a-zA-Z0-9]/g, '').slice(0, 40)}_${Date.now()}`;
+    const script = document.createElement('script');
+    activeStatusScript = script;
+    activeStatusCallback = callbackName;
+
+    window[callbackName] = result => {
+      cleanupStatusCheck();
+      if (result && result.found === true) finishSubmission(true);
+    };
+    script.onload = cleanupStatusCheck;
+    script.onerror = cleanupStatusCheck;
+    script.src = `${endpoint}?check_id=${encodeURIComponent(activeRequestId)}&callback=${encodeURIComponent(callbackName)}`;
+    document.head.appendChild(script);
+  }
+
   function finishSubmission(ok) {
     window.clearTimeout(timeoutId);
+    window.clearInterval(statusPollId);
+    statusPollId = null;
+    cleanupStatusCheck();
     if (activeFrame) activeFrame.remove();
     const postForm = document.getElementById('survey-submit-post');
     if (postForm) postForm.remove();
@@ -70,7 +110,7 @@
         result.type !== 'survey-submit-result' ||
         result.requestId !== activeRequestId ||
         typeof result.ok !== 'boolean') return;
-    finishSubmission(result.ok === true);
+    if (result.ok === true) finishSubmission(true);
   });
 
   form.addEventListener('submit', event => {
@@ -128,6 +168,8 @@
 
     document.body.appendChild(postForm);
     timeoutId = window.setTimeout(() => finishSubmission(false), 45000);
+    statusPollId = window.setInterval(checkSubmissionStatus, 2000);
     postForm.submit();
+    checkSubmissionStatus();
   });
 })();
